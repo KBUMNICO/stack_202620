@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Post {
     private String url;
@@ -24,5 +25,12 @@ public class Post {
 
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
+    }
+
+    @Override
+    public String toString() {
+        return "url= " + url + ", fecha= " + fecha +
+                fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+
     }
 }
